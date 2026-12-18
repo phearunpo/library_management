@@ -25,16 +25,20 @@
                     <div class="text-muted">by {{ $book->author }}</div>
                 </div>
                 <div class="d-flex gap-2">
-                    <a href="{{ route('books.edit', $book) }}" class="btn btn-outline-secondary btn-sm">
-                        <i class="bi bi-pencil me-1"></i>Edit
-                    </a>
-                    <form method="POST" action="{{ route('books.destroy', $book) }}" onsubmit="return confirm('Delete {{ addslashes($book->title) }}? Its borrowings are deleted too.')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn btn-outline-danger btn-sm">
-                            <i class="bi bi-trash me-1"></i>Delete
-                        </button>
-                    </form>
+                    @can('update', $book)
+                        <a href="{{ route('books.edit', $book) }}" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-pencil me-1"></i>Edit
+                        </a>
+                    @endcan
+                    @can('delete', $book)
+                        <form method="POST" action="{{ route('books.destroy', $book) }}" onsubmit="return confirm('Delete {{ addslashes($book->title) }}? Its borrowings are deleted too.')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                <i class="bi bi-trash me-1"></i>Delete
+                            </button>
+                        </form>
+                    @endcan
                 </div>
             </div>
 

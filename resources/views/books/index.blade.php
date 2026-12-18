@@ -8,9 +8,11 @@
             <h1 class="h3 fw-bold mb-0">Books</h1>
             <span class="badge bg-secondary rounded-2 px-2 py-1">{{ $books->total() }}</span>
         </div>
-        <a href="{{ route('books.create') }}" class="btn btn-rupp btn-sm px-3 py-2 fw-medium">
-            + New book
-        </a>
+        @can('create', \App\Models\Book::class)
+            <a href="{{ route('books.create') }}" class="btn btn-rupp btn-sm px-3 py-2 fw-medium">
+                + New book
+            </a>
+        @endcan
     </div>
 
     <div class="card border-0 shadow-sm">
@@ -89,20 +91,24 @@
                                     <a href="{{ route('books.show', $book) }}" class="btn btn-outline-primary action-btn" title="View">
                                         <i class="bi bi-eye"></i>
                                     </a>
-                                    <a href="{{ route('books.edit', $book) }}" class="btn btn-outline-secondary action-btn" title="Edit">
-                                        <i class="bi bi-pencil"></i>
-                                    </a>
-                                    <button
-                                        type="button"
-                                        class="btn btn-outline-danger action-btn"
-                                        title="Delete"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#deleteBookModal"
-                                        data-book-title="{{ $book->title }}"
-                                        data-delete-url="{{ route('books.destroy', $book) }}"
-                                    >
-                                        <i class="bi bi-trash"></i>
-                                    </button>
+                                    @can('update', $book)
+                                        <a href="{{ route('books.edit', $book) }}" class="btn btn-outline-secondary action-btn" title="Edit">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                    @endcan
+                                    @can('delete', $book)
+                                        <button
+                                            type="button"
+                                            class="btn btn-outline-danger action-btn"
+                                            title="Delete"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#deleteBookModal"
+                                            data-book-title="{{ $book->title }}"
+                                            data-delete-url="{{ route('books.destroy', $book) }}"
+                                        >
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    @endcan
                                 </div>
                             </td>
                         </tr>

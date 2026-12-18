@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -37,6 +38,8 @@ class BookController extends Controller
 
     public function create(): View
     {
+        Gate::authorize('create', Book::class);
+
         $categories = Book::CATEGORIES;
 
         return view('books.create', compact('categories'));
@@ -44,6 +47,8 @@ class BookController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        Gate::authorize('create', Book::class);
+
         $currentYear = (int) date('Y');
 
         $validated = $request->validate([
@@ -85,6 +90,8 @@ class BookController extends Controller
 
     public function edit(Book $book): View
     {
+        Gate::authorize('update', $book);
+
         $categories = array_values(array_unique(array_merge(Book::CATEGORIES, [$book->category])));
 
         return view('books.edit', compact('book', 'categories'));
@@ -92,6 +99,8 @@ class BookController extends Controller
 
     public function update(Request $request, Book $book): RedirectResponse
     {
+        Gate::authorize('update', $book);
+
         $currentYear = (int) date('Y');
 
         $validated = $request->validate([
@@ -124,6 +133,8 @@ class BookController extends Controller
 
     public function destroy(Book $book): RedirectResponse
     {
+        Gate::authorize('delete', $book);
+
         $title = $book->title;
         $book->delete();
 
