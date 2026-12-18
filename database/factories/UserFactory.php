@@ -29,8 +29,23 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'role' => User::ROLE_LIBRARIAN,
             'remember_token' => Str::random(10),
         ];
+    }
+
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => User::ROLE_ADMIN,
+        ]);
+    }
+
+    public function librarian(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => User::ROLE_LIBRARIAN,
+        ]);
     }
 
     /**
