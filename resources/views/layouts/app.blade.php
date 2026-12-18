@@ -106,26 +106,51 @@
             </button>
 
             <div class="collapse navbar-collapse" id="mainNav">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-lg-1">
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('books.*') ? 'active' : '' }}" href="{{ route('books.index') }}">Books</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('members.*') ? 'active' : '' }}" href="{{ route('members.index') }}">Members</a>
-                    </li>
-                </ul>
+                @auth
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-lg-1">
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('books.*') ? 'active' : '' }}" href="{{ route('books.index') }}">Books</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('members.*') ? 'active' : '' }}" href="{{ route('members.index') }}">Members</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('borrowings.*') ? 'active' : '' }}" href="{{ route('borrowings.index') }}">Borrowings</a>
+                        </li>
+                    </ul>
 
-                <div class="d-flex">
-                    <a href="{{ route('books.create') }}" class="btn btn-light btn-sm fw-semibold text-success px-3">
-                        + New book
-                    </a>
-                </div>
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        @can('create', \App\Models\Book::class)
+                            <a href="{{ route('books.create') }}" class="btn btn-light btn-sm fw-semibold text-success px-3">
+                                + New book
+                            </a>
+                        @endcan
+
+                        <span class="text-white-50 small ms-lg-2">
+                            {{ auth()->user()->name }}
+                            <span class="badge bg-light text-success text-capitalize ms-1">{{ auth()->user()->role }}</span>
+                        </span>
+
+                        <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-light btn-sm">
+                                <i class="bi bi-box-arrow-right me-1"></i>Logout
+                            </button>
+                        </form>
+                    </div>
+                @else
+                    <div class="ms-auto">
+                        <a href="{{ route('login') }}" class="btn btn-light btn-sm fw-semibold text-success px-3">
+                            Log in
+                        </a>
+                    </div>
+                @endauth
             </div>
         </div>
     </nav>
